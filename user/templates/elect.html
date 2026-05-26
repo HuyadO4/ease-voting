@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in elect %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+        </label>
+        {% endfor %}
+        <button class="button button--primary" type="submit">Submit</button>
+    </form>
+</main>
+{% endblock %}

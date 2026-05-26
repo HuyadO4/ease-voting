@@ -1,0 +1,40 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>{{ election.name }}</h2>
+
+        {% if is_owner %}
+        <h3>Add Position</h3>
+        <form method="POST">
+            {% csrf_token %}
+            {{ position_form.as_p }}
+            <button class="button button--primary" type="submit">Add</button>
+        </form>
+        {% endif %}
+    </section>
+
+    <section>
+        {% for position in positions %}
+        <h3>{{ position.title }}</h3>
+        <p><a href="{% url 'add-candidate' position.id %}" class="button button--secondary">Add Candidate</a></p>
+        <ul>
+            {% for c in position.candidates.all %}
+            <li>
+                <p>{{ c.name }} - Votes: {{ c.total_votes }}</p>
+                <form method="POST" action="{% url 'initialize-payment' c.id %}">
+                    {% csrf_token %}
+                    <label>
+                        <span>Votes</span>
+                        <input type="number" name="votes" value="1">
+                    </label>
+                    <button class="button button--primary" type="submit">Vote</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

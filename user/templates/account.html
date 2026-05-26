@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <p><a href="{% url 'edit-account' %}" class="button button--secondary">Edit Account</a></p>
+        <h2>{{ profile.name }}</h2>
+        <p>Election ID: {{ profile.election_id|default:"Not added yet" }}</p>
+        <p>{{ profile.email|default:"No email address on file yet." }}</p>
+    </section>
+
+    <section>
+        {% if elections %}
+        <h2>Verified Voter Elections</h2>
+        <p>These are the elections where your name and election ID already match the uploaded voter list.</p>
+        <ul>
+            {% for election in elections %}
+            <li>
+                {% if election.id %}
+                <a href="{% url 'singleElection' election.id %}">{{ election.name_of_election }}</a>
+                {% else %}
+                <p>Election data is invalid or missing.</p>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>You have not been added to any verified voter elections yet.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        {% if created_elections %}
+        <h2>Your Created Elections</h2>
+        <p>Manage your election setup, voter verification, positions, candidates, and results from here.</p>
+        <ul>
+            {% for election in created_elections %}
+            <li><a href="{% url 'singleElection' election.id %}">{{ election.name_of_election }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>You have not created any elections.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

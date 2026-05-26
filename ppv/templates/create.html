@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>Create Election</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button--primary" type="submit">Create</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

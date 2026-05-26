@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>{{ single.name_of_election }}</h1>
+        <p>Status: <strong>{{ single.get_status_display }}</strong>. Votes cast: <strong>{{ votes_cast }}</strong>. Verified voters: <strong>{{ voters.count }}</strong>.</p>
+        <p><a href="{% url 'singleElection' single.id %}" class="button button--secondary">Open Voter View</a></p>
+        <p><a href="{% url 'editElection' single.id %}" class="button button--secondary">Edit Election Settings</a></p>
+        <p><a href="{% url 'electionAdmin' single.id %}" class="button button--secondary">Add Position</a></p>
+        <p><a href="{% url 'add-voter' single.id %}" class="button button--secondary">Add Voter Manually</a></p>
+        <p><a href="{% url 'import-data' single.id %}" class="button button--secondary">Upload Verified Voters</a></p>
+        <p><a href="{% url 'import-email' single.id %}" class="button button--secondary">Upload Verification Emails</a></p>
+        <p><a href="{% url 'election-results-accredited' single.id %}" class="button button--secondary">View Results</a></p>
+        <p><a href="{% url 'audit-logs' single.id %}" class="button button--secondary">View Audit Logs</a></p>
+
+        <h2>Election Controls</h2>
+        <form method="post" action="{% url 'updateElectionStatus' single.id 'scheduled' %}">
+            {% csrf_token %}
+            <button class="button button--secondary" type="submit">Mark Scheduled</button>
+        </form>
+        <form method="post" action="{% url 'updateElectionStatus' single.id 'active' %}">
+            {% csrf_token %}
+            <button class="button button--primary" type="submit">Open Voting</button>
+        </form>
+        <form method="post" action="{% url 'updateElectionStatus' single.id 'closed' %}">
+            {% csrf_token %}
+            <button class="button button--secondary" type="submit">Close Election</button>
+        </form>
+
+        <h2>Positions</h2>
+        <ul>
+            {% for i in items %}
+            <li>
+                <p>{{ i.position }}</p>
+                <p>{{ i.choose.count }} candidate{{ i.choose.count|pluralize }}</p>
+                <p><a href="{% url 'addChoose' i.id %}" class="button button--secondary">Add Candidate</a></p>
+            </li>
+            {% empty %}
+            <li>No positions have been created yet.</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Uploaded Voters</h2>
+        <p>{{ voters.count }} verified voter record{{ voters.count|pluralize }} uploaded.</p>
+
+        <h2>Uploaded Emails</h2>
+        <p>{{ verified_emails.count }} verification email{{ verified_emails.count|pluralize }} uploaded.</p>
+
+        <h2>Recent Audit Activity</h2>
+        <ul>
+            {% for log in audit_logs %}
+            <li>{{ log.created }} - {{ log.get_action_display }} - {{ log.description }}</li>
+            {% empty %}
+            <li>No audit activity yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% endblock %}

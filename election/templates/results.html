@@ -1,0 +1,34 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>{{ election.name_of_election }} Results</h1>
+        <p>Voters who participated: <strong>{{ total_votes }}</strong>. Accredited voters: <strong>{{ accredited_count }}</strong>. Turnout: <strong>{{ turnout }}%</strong>.</p>
+        <p>Total ballot selections: <strong>{{ total_ballots }}</strong>.</p>
+        {% if is_owner %}
+        <p><a href="{% url 'export-results-accredited' election.id %}" class="button button--secondary">Download CSV Report</a></p>
+        {% endif %}
+
+        {% for position in results %}
+        <h2>{{ position.position.position }}</h2>
+        <p>{{ position.total_votes }} vote{{ position.total_votes|pluralize }} recorded for this position.</p>
+        <ul>
+            {% for row in position.candidates %}
+            <li>
+                <h3>{{ row.candidate.name }}</h3>
+                <p>{{ row.votes }} vote{{ row.votes|pluralize }} - {{ row.percentage }}%</p>
+                {% if position.winner.candidate.id == row.candidate.id and position.total_votes %}
+                <p><strong>Current winner</strong></p>
+                {% endif %}
+            </li>
+            {% empty %}
+            <li>No candidates for this position.</li>
+            {% endfor %}
+        </ul>
+        {% empty %}
+        <p>No positions have been added to this election.</p>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

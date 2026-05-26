@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+
+{% block content %}
+{% if page == 'register' %}
+<section>
+    <h3>Register an Account</h3>
+    <p>Create your account to launch elections, manage voter access, or participate in elections you have been added to.</p>
+
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% for error in field.errors %}
+            <small>{{ error }}</small>
+            {% endfor %}
+        </label>
+        {% endfor %}
+        <button class="button button--primary" type="submit">Create Account</button>
+    </form>
+
+    <p>Already have an account?</p>
+    <a href="{% url 'login' %}">Log In</a>
+</section>
+{% else %}
+<section>
+    <h3>Account Login</h3>
+    <p>Sign in to manage your elections, verify access, or cast your ballot.</p>
+
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <label>
+            <span>Username</span>
+            <input id="formInputUsername" type="text" name="username" placeholder="Enter your username..." />
+        </label>
+        <label>
+            <span>Password</span>
+            <input id="formInputPassword" type="password" name="password" placeholder="Password" />
+        </label>
+        <button class="button button--primary" type="submit">Log In</button>
+    </form>
+
+    <p>Don’t have an account?</p>
+    <a href="{% url 'register' %}">Sign Up</a>
+</section>
+{% endif %}
+{% endblock %}

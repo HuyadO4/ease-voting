@@ -1,0 +1,15 @@
+<h2>Voting Results</h2>
+  
+<ul>
+  PRESIDENT
+  {% for item in items %}
+    <li>{{ item.title }} - Votes: {{ item.vote_set.count }}</li>
+  {% endfor %}
+</ul>
+
+<ul>
+  VICE PRESIDENT
+  {% for item in vice %}
+    <li>{{ item.title }} - Votes: {{ item.vote_set.count }}</li>
+  {% endfor %}
+</ul>

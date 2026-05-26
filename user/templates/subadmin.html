@@ -1,0 +1,54 @@
+{% extends 'main.html' %}
+
+{% block content %}
+{% if page == 'electype' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in elect %}
+    <label>
+        <span>{{ field.label }}</span>
+        {{ field }}
+    </label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+{% else %}
+<main>
+    <section>
+        <h1>Admin Directory</h1>
+        <p>Search user accounts by name or election ID to review their details, confirm uploads, or adjust admin access.</p>
+        <form id="searchForm" action="{% url 'subadmin' %}" method="get">
+            <label for="formInputSearch">
+                <span>Search Users</span>
+                <input id="formInputSearch" type="text" name="search_query" value="{{ search_query }}" placeholder="Search by name or election ID" />
+            </label>
+            <button class="button button--primary" type="submit">Search</button>
+        </form>
+    </section>
+
+    <section>
+        <ul>
+            {% for profile in profiles %}
+            <li>
+                <a href="{% url 'adminProfile' profile.id %}">
+                    <h3>{{ profile.name }}</h3>
+                </a>
+                <p>Election ID: {{ profile.election_id|default:"Not added yet" }}</p>
+                <p>Email: {{ profile.email|default:"No email address on file" }}</p>
+                {% if profile.is_admin %}
+                <p>Election manager access enabled.</p>
+                {% endif %}
+                {% if profile.receipt and not profile.accept %}
+                <p>Pending review: receipt uploaded.</p>
+                {% endif %}
+            </li>
+            {% empty %}
+            <li>No profiles found.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% include 'paginate.html' with queryset=profiles custom_range=custom_range %}
+</main>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <p><a href="{% url 'realAdmin' election.id %}" class="button button--secondary">&#10094; Back to Dashboard</a></p>
+        <h1>Audit Logs</h1>
+        <p>These records help review election activity without exposing voter choices.</p>
+        <ul>
+            {% for log in logs %}
+            <li>
+                <h3>{{ log.get_action_display }}</h3>
+                <p>{{ log.created }}{% if log.actor %} by {{ log.actor.username }}{% endif %}</p>
+                <p>{{ log.description }}</p>
+                {% if log.ip_address %}
+                <p>IP address: {{ log.ip_address }}</p>
+                {% endif %}
+            </li>
+            {% empty %}
+            <li>No audit logs recorded yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>{{ polls.position }}</h1>
+
+        {% if exist %}
+        <h4>you have already voted</h4>
+        {% else %}
+        <form method="post" action="{% url 'singlePoll' polls.id %}">
+            {% csrf_token %}
+            <ul>
+                {% for i in item %}
+                {% if i.name %}
+                <li>
+                    <label>
+                        <input type="radio" name="selected_item" value="{{ i.id }}">
+                        <span>{{ i.name }}</span>
+                    </label>
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+            <button class="button button--primary" type="submit">Vote</button>
+        </form>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

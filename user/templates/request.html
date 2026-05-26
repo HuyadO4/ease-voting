@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Request Page</h1>
+        <ul>
+            {% for i in ask %}
+            {% if i.receipt and not i.accept %}
+            <li><a href="{% url 'adminProfile' i.id %}">{{ i.username }}</a></li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,303 @@
+
+
+{% if page == 'presidentVoting' %}
+<h1>Presient</h1>
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+  <form method="post" action="{% url 'president-voting' %}">
+    {% csrf_token %}
+    <ul>
+      {% for item in items %}
+      
+      {% if item.title %}
+        <li>
+          <input type="radio" name="selected_item" value="{{ item.id }}">
+          {{ item.title }}
+        </li>
+      {% endif %}
+     
+      {% endfor %}
+    
+    </ul>
+    <button type="submit">Vote</button>
+  </form>
+  {% endif %}
+
+  
+{% elif page == 'vpVoting' %}
+
+<h1>Vice President</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'vp-voting' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in vice %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_vice" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+{% elif page == 'secgen' %}
+<h1>Secretary General</h1>
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'secgen' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in sec %}
+  
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_sec" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'astsecgen' %}
+
+<h1>Assistant Secretary General</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'astsecgen' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in asst %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_asst" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'finsec' %}
+
+<h1>Financial Secretary</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'finsec' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in fin %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_fin" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'social' %}
+
+<h1>Social</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'social' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in social %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_social" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'treasurer' %}
+
+<h1>Treasurer</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'treasurer' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in treasurer %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_treasurer" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'welfare' %}
+
+<h1>Welfare</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'vp-voting' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in wel %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_wel" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'pro' %}
+
+<h1>Public Relation Officer</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'pro' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in pro %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_pro" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% elif page == 'provost' %}
+
+<h1>Provost Marshall</h1>
+
+  {% if exist %}
+      <h4>you have already voted</h4>
+  {% else %}
+<form method="post" action="{% url 'provost' %}">
+  {% csrf_token %}
+  <ul>
+    {% for item in prov %}
+
+    {% if item.title %}
+      <li>
+        <input type="radio" name="selected_prov" value="{{ item.id }}">
+        {{ item.title }}
+      </li>
+    {% endif %}
+    
+    {% endfor %}
+  
+  
+  </ul>
+  <button type="submit">Vote</button>
+</form>
+{% endif %}
+
+
+{% else %}
+<h2>Vote for Your Favorite candidates</h2>
+
+<a href="{% url 'president-voting' %}">President</a>
+<br>
+<br>
+<a href="{% url 'vp-voting' %}">Vice President</a>
+<br>
+<br>
+<a href="{% url 'secgen' %}">Secretary General</a>
+<br>
+<br>
+<a href="{% url 'astsecgen' %}">Assistant Secretary General</a><br>
+<br>
+<a href="{% url 'finsec' %}">Financial Secretary</a><br>
+<br>
+<a href="{% url 'social' %}">Social</a><br>
+<br>
+<a href="{% url 'treasurer' %}">Treasurer</a><br>
+<br>
+<a href="{% url 'welfare' %}">Welfare</a><br>
+<br>
+<a href="{% url 'pro' %}">Public Relation Officer (P.R.O)</a><br>
+<br>
+<a href="{% url 'provost' %}">Provost Marshall</a>
+  
+{% endif %}

@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Upload Verification Emails</h1>
+        <p>Upload the email addresses that should receive verification codes for this election.</p>
+        <div class="helper-panel">
+            <h2>CSV Format</h2>
+            <p>Required column: <strong>email</strong>.</p>
+            <p>Each email should appear once per row. After import, the system will send each uploaded address its election verification code through your configured Supabase email function.</p>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button--primary" type="submit">Upload Emails</button>
+        </form>
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

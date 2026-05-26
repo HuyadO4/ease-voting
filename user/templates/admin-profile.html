@@ -1,0 +1,12 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <p><a href="{% url 'admin_edit' pk=profile.id|default:'' %}" class="button button--secondary">Edit</a></p>
+        <h2>{{ profile.name }}</h2>
+        <p>Election ID: {{ profile.election_id|default:"Not added yet" }}</p>
+        <p>Email: {{ profile.email|default:"No email address on file" }}</p>
+    </section>
+</main>
+{% endblock %}

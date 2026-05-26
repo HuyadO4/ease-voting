@@ -1,0 +1,95 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>POLLFORMS</h1>
+
+<h1>President</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Vice President</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in vice %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Secretary General</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in secgen %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Assistant Secretary General</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in asst %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Financial Secretary</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in fin %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Social</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in social %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Treasurer</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in treasure %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Welfare</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in wel %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Public Relation Officer (P.R.O)</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in pro %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+
+<h1>Provost Marshall</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in prov %}
+    <label><span>{{ field.label }}</span>{{ field }}</label>
+    {% endfor %}
+    <button class="button button--primary" type="submit">Submit</button>
+</form>
+{% endblock %}

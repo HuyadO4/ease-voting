@@ -1,0 +1,41 @@
+# models.py
+from django.db import models
+from django.contrib.auth.models import AbstractUser, Group
+
+class CustomUser(AbstractUser):
+    is_admin = models.BooleanField(default=False)
+    # Add other fields as needed
+
+# views.py
+from django.contrib.auth.decorators import permission_required
+from django.shortcuts import render
+
+@permission_required('your_app.admin_access')
+def admin_dashboard(request):
+    # Admin-only view logic
+    return render(request, 'admin_dashboard.html')
+
+# admin.py
+from django.contrib import admin
+from .models import CustomUser
+
+admin.site.register(CustomUser)
+
+# Permissions and Groups can also be defined in admin.py
+
+# urls.py
+from django.urls import path
+from .views import admin_dashboard
+
+urlpatterns = [
+    path('admin/dashboard/', admin_dashboard, name='admin_dashboard'),
+    # Add other URLs
+]
+
+# template (admin_dashboard.html)
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Admin Dashboard</h2>
+    <!-- Admin-specific content -->
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<main class="homepage">
+    <section class="homepage__hero">
+        <div class="homepage__hero-copy">
+            <p class="homepage__eyebrow">Secure digital election management</p>
+            <h2>Bringing Your Election Polls to You.</h2>
+            <p class="homepage__lead">Launch elections, verify voter access, manage candidates, and guide first-time voters through a clear ballot experience from one platform.</p>
+            <div class="homepage__actions">
+                <a href="{% url 'make' %}" class="button button--primary">Create Verified Voter Election</a>
+                <a href="{% url 'create-paid-election' %}" class="button button--secondary">Create Pay-Per-Vote Election</a>
+            </div>
+            <ul class="homepage__highlights">
+                <li>Verified Voter Elections: restrict ballot access with uploaded voter records and email codes.</li>
+                <li>Pay-Per-Vote Elections: create contribution-driven voting campaigns with paid ballot actions.</li>
+            </ul>
+        </div>
+
+        <div class="homepage__hero-media">
+            <img src="{% static 'images/voting.png' %}" alt="Voting illustration" />
+        </div>
+    </section>
+
+    <section class="homepage__elections">
+        <h3>Active Pay-Per-Vote Elections</h3>
+        <p>Explore currently available paid-voting campaigns. Verified voter elections appear inside participant accounts once a voter has been added by an organizer.</p>
+        {% if elections %}
+        <ul class="homepage__elections-track" role="list">
+            {% for election in elections %}
+            <li class="homepage__election-card">
+                <h3>{{ election.name }}</h3>
+                <p>Vote Price: <strong>{{ election.amount_per_vote }}</strong></p>
+                <a href="{% url 'paid-election' election.id %}" class="button button--secondary">Enter Election</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No elections available.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

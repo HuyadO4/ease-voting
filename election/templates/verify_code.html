@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Verify Your Access</h1>
+        <p>Enter the verification code you received to open the ballot for <strong>{{ election.name_of_election }}</strong>.</p>
+        <p class="helper-text">The code can only be used once. Your final receipt confirms participation without revealing your choices.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <label>
+                <span>{{ field.label }}</span>
+                {{ field }}
+                {% for error in field.errors %}
+                <small>{{ error }}</small>
+                {% endfor %}
+            </label>
+            {% endfor %}
+            <button type="submit" class="button button--primary">Verify and Continue</button>
+        </form>
+
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

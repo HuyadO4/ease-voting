@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Verified Voter Elections</h1>
+        <p>These elections use uploaded voter records and email verification codes to control ballot access.</p>
+        <ul>
+            {% for i in elect %}
+            <li><a href="{% url 'singleElection' i.id %}">{{ i.name_of_election }}</a></li>
+            {% empty %}
+            <li>No elections have been created yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{% endblock %}

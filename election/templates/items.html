@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        {% if page == 'edit' %}
+        <p><a href="{% url 'realAdmin' election.id %}" class="button button--secondary">&#10094; Back to Dashboard</a></p>
+        <h1>Edit Election</h1>
+        <p>Draft and scheduled elections can be adjusted before voting begins. Once voting starts, avoid changes that could affect voter trust.</p>
+        <form method="post" action="{% url 'editElection' election.id %}">
+        {% else %}
+        <h1>Create Verified Voter Election</h1>
+        <p>Use this option when only pre-approved voters should access the ballot. You will be able to upload voter records and verification emails from the election dashboard.</p>
+        <form method="post" action="{% url 'make' %}">
+        {% endif %}
+            {% csrf_token %}
+            {% for i in form %}
+            <label>
+                <span>{{ i.label }}</span>
+                {{ i }}
+            </label>
+            {% endfor %}
+            <button class="button button--primary" type="submit">{% if page == 'edit' %}Update Election{% else %}Create Election{% endif %}</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Vote Submitted</h1>
+        <p>Your ballot for <strong>{{ election.name_of_election }}</strong> has been received. This receipt confirms participation only; it does not reveal your selected candidate.</p>
+        {% if receipt_code %}
+        <p>Receipt code: <strong>{{ receipt_code }}</strong></p>
+        {% endif %}
+        <p>You can use the same access code later to return and view election results when they are available.</p>
+        <p><a href="{% url 'election-results-accredited' election.id %}" class="button button--secondary">View Results</a></p>
+        <p><a href="{% url 'index' %}" class="button button--primary">Return Home</a></p>
+    </section>
+</main>
+{% endblock %}

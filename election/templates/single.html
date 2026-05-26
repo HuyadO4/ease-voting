@@ -1,0 +1,82 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>{{ single.name_of_election }}</h1>
+        {% if is_admin %}
+        <p>You are viewing this election as its owner. Use the dashboard to add positions, upload voter records, import verification emails, and add candidates.</p>
+        <p><a href="{% url 'realAdmin' single.id %}" class="button button--secondary">Open Election Dashboard</a></p>
+
+        {% if items %}
+        <ul>
+            {% for i in items %}
+            <li>{{ i.position }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No positions have been added yet.</p>
+        {% endif %}
+        {% else %}
+        <p>{{ single.voting_instructions|default:"Select one candidate for each position and submit your ballot once." }}</p>
+        <p>Status: {{ single.get_status_display }}. Voting closes: {{ single.end_datetime|default:"Not set" }}.</p>
+
+        {% if not single.can_accept_votes %}
+        <p>This election is not currently accepting votes.</p>
+        {% if has_voted %}
+        <p>You have already submitted your ballot. You can return here with the same access code to check results when they are available.</p>
+        <p><a href="{% url 'election-results-accredited' single.id %}" class="button button--secondary">View Results</a></p>
+        {% endif %}
+        {% elif has_voted %}
+        <p>You have already submitted your ballot for this election. This access code can still be used to return and view results when they are available.</p>
+        <p><a href="{% url 'election-results-accredited' single.id %}" class="button button--secondary">View Results</a></p>
+        {% elif votable_items %}
+        <form method="post">
+            {% csrf_token %}
+            {% for position in votable_items %}
+            <fieldset class="ballot-group">
+                <legend>{{ position.position }}</legend>
+                <p class="helper-text">Choose one candidate for this position.</p>
+                <ul class="ballot-options">
+                    {% for candidate in position.choose.all %}
+                    <li>
+                        <label class="ballot-option">
+                            {% if candidate.photo %}
+                            <img src="{{ candidate.photo.url }}" alt="{{ candidate.name }}" style="max-width: 80px;">
+                            {% endif %}
+                            <input
+                                type="radio"
+                                name="position_{{ position.id }}"
+                                value="{{ candidate.id }}"
+                            >
+                            <span>{{ candidate.name }}</span>
+                            {% if candidate.bio %}
+                            <small>{{ candidate.bio }}</small>
+                            {% endif %}
+                        </label>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </fieldset>
+            {% endfor %}
+            <button class="button button--primary" type="submit">Submit Vote</button>
+        </form>
+        {% else %}
+        <p>This election is not ready for voting yet because no candidates have been added.</p>
+        {% endif %}
+
+        {% if empty_positions %}
+        <section class="helper-panel">
+            <h2>Positions Not Ready Yet</h2>
+            <p>The positions below do not have candidates yet, so they are not included in the ballot:</p>
+            <ul>
+                {% for position in empty_positions %}
+                <li>{{ position.position }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

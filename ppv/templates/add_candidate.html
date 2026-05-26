@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>Add Candidate ({{ position.title }})</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button--primary" type="submit">Add</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

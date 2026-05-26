@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>{{ election.name }} - Results</h2>
+        {% for position in positions %}
+        <h3>{{ position.title }}</h3>
+        <ul>
+            {% for c in position.candidates.all %}
+            <li>{{ c.name }} - {{ c.total_votes }} votes</li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </section>
+</main>
+
+<script>
+    setInterval(() => {
+        location.reload();
+    }, 5000);
+</script>
+{% endblock %}

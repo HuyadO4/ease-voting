@@ -1,0 +1,11 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>Payment Successful</h2>
+        <p>You cast {{ votes }} votes for {{ item.name }}</p>
+        <a href="{% url 'paid-election' item.election.id %}" class="button button--secondary">Back to Election</a>
+    </section>
+</main>
+{% endblock %}

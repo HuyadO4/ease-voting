@@ -1,0 +1,21 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <p><a href="{% url 'realAdmin' candidate.election.id %}" class="button button--secondary">&#10094; Back to Dashboard</a></p>
+        <h1>Add Candidate</h1>
+        <p>You are adding a candidate to the <strong>{{ candidate.position }}</strong> position. Use the public-facing candidate name voters should recognize on the ballot.</p>
+    </section>
+    <form method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for i in poll %}
+        <label>
+            <span>{{ i.label }}</span>
+            {{ i }}
+        </label>
+        {% endfor %}
+        <button class="button button--primary" type="submit">Create Candidate</button>
+    </form>
+</main>
+{% endblock %}

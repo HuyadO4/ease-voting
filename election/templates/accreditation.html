@@ -1,0 +1,27 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h1>Upload Verified Voters</h1>
+        <p>Upload a CSV file containing the people allowed to access this election.</p>
+        <div class="helper-panel">
+            <h2>CSV Format</h2>
+            <p>Required columns: <strong>name</strong> and <strong>election_id</strong>. The importer also accepts the older <strong>matric_number</strong> column name for compatibility.</p>
+            <p>Each row should represent one voter. Keep the election ID exactly the same as the ID stored on the voter’s profile.</p>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button--primary" type="submit">Upload Voter List</button>
+        </form>
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

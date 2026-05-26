@@ -1,0 +1,32 @@
+<header>
+    <nav aria-label="Primary">
+        <p><a href="{% url 'index' %}">e-voting</a></p>
+
+        <button
+            class="nav__hamburger"
+            id="nav-toggle"
+            aria-controls="nav-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+        >
+            <span class="nav__hamburger-bar"></span>
+            <span class="nav__hamburger-bar"></span>
+            <span class="nav__hamburger-bar"></span>
+        </button>
+
+        <ul id="nav-menu" role="list" hidden>
+            {% if request.user.is_authenticated %}
+                {% if request.user.profile.is_admin %}
+                <li><a href="{% url 'subadmin' %}">Admin Page</a></li>
+                {% endif %}
+                <li><a href="{% url 'election' %}">Verified Voter Elections</a></li>
+                <li><a href="{% url 'make' %}">Create Verified Voter Election</a></li>
+                <li><a href="{% url 'create-paid-election' %}">Create Pay-Per-Vote Election</a></li>
+                <li><a href="{% url 'account' %}">Account</a></li>
+                <li><a href="{% url 'logout' %}" class="button button--secondary">Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}" class="button button--primary">Login or Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>

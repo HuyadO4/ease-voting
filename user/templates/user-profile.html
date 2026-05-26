@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <section>
+        <h2>{{ profile.name }}</h2>
+        <p>Election ID: {{ profile.election_id|default:"Not added yet" }}</p>
+        <p>Email: {{ profile.email|default:"No email address on file" }}</p>
+        {% if profile.receipt %}
+        <img style="max-width: 200px;" src="{{ profile.receipt.url }}" alt="{{ profile.name }} receipt" />
+        {% endif %}
+        {% if profile.accept %}
+        <p>Verified and ready to vote.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

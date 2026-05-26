@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<main>
+    <p><a href="{% url 'subadmin' %}" class="button button--secondary">&#10094; Back</a></p>
+    {% if profile.id %}
+    <section>
+        <h1>Update User Record</h1>
+        <p>Keep the election ID aligned with the identifier organizers will upload in voter CSV files. Grant admin access only to people who should manage elections.</p>
+    </section>
+    <form method="POST" action="{% url 'admin_edit' profile.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            <span>{{ field.label }}</span>
+            {{ field }}
+        </label>
+        {% endfor %}
+        <button class="button button--primary" type="submit">Submit</button>
+    </form>
+    {% endif %}
+</main>
+{% endblock %}
