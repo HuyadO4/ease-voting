@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "src": "LivePlasu/wsgi.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "LivePlasu/wsgi.py"
+    }
+  ]
+}
