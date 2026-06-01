@@ -1,0 +1,41 @@
+ul,
+ol {
+  padding-left: 1.2rem;
+}
+
+ul:has(> li),
+ol:has(> li) {
+  display: grid;
+  gap: var(--space--medium);
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  max-width: var(--container--reading);
+}
+
+li > ul,
+li > ol {
+  margin-top: var(--space--medium);
+}
+
+dl {
+  display: grid;
+  gap: var(--space--medium);
+}
+
+dl dt {
+  color: var(--color--primary-dark);
+  font-family: var(--font-family--heading);
+  font-weight: var(--font-weight--bold);
+}
+
+dl dd {
+  margin-inline-start: 0;
+}

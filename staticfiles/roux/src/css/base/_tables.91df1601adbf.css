@@ -1,0 +1,59 @@
+table {
+  background-color: var(--color--surface-container-low);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--border-radius--large);
+  box-shadow: var(--shadow--soft);
+  overflow: hidden;
+  width: 100%;
+}
+
+table p {
+  margin: 0;
+}
+
+:where(thead, tbody) :where(th, td) {
+  border: 0;
+  padding: 1rem 1.1rem;
+}
+
+:where(thead) th {
+  background-color: var(--color--surface-container-high);
+  color: var(--color--primary-dark);
+  font-family: var(--font-family--heading);
+  font-size: var(--font-size--small);
+  font-weight: var(--font-weight--bold);
+  text-align: start;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color--surface-container-lowest);
+}
+
+tbody tr + tr td {
+  padding-top: 1.2rem;
+}
+
+:where(tfoot) td,
+caption {
+  font-weight: var(--font-weight--bold);
+  padding: var(--space--small) var(--space--medium);
+  text-align: start;
+}
+
+.table--striped tbody tr:nth-child(odd) {
+  background-color: var(--color--surface-container-low);
+}
+
+.table-outer-wrapper {
+  display: flex;
+}
+
+.table-inner-wrapper {
+  flex: 1 1 0%;
+  margin-bottom: var(--space--base);
+  overflow-x: auto;
+  width: 1rem;
+}

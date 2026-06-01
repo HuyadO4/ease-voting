@@ -1,0 +1,31 @@
+:where(
+  audio,
+  canvas,
+  iframe,
+  img,
+  figure,
+  picture,
+  video
+) {
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+img,
+video,
+iframe {
+  border-radius: var(--border-radius--large);
+  overflow: clip;
+}
+
+figure {
+  background-color: var(--color--surface-container-low);
+  border-radius: var(--border-radius--large);
+  padding: var(--space--medium);
+}
+
+svg:not([fill]) {
+  fill: currentColor;
+}

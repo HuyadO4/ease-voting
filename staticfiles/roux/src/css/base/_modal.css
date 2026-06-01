@@ -1,0 +1,40 @@
+dialog {
+  backdrop-filter: var(--glass--backdrop);
+  background: color-mix(in srgb, var(--color--surface-bright), transparent 4%);
+  border: var(--border--base);
+  border-radius: var(--border-radius--large);
+  box-shadow: 0 0 0 1px var(--color--outline-variant), 0 18px 40px rgba(23, 50, 34, 0.06);
+  color: var(--color--text);
+  flex-direction: column;
+  gap: var(--space--medium);
+  max-width: min(40rem, calc(100% - 2rem));
+  padding: var(--space--x-large);
+
+  &[open] {
+    display: flex;
+  }
+
+  &[open]::backdrop {
+    backdrop-filter: blur(24px);
+    background: rgba(23, 50, 34, 0.16);
+  }
+}
+
+dialog button[data-dialogClose] {
+  align-self: flex-end;
+}
+
+dialog.slide-in {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+  transform: translateY(100%);
+  transition:
+    calc(var(--transition-duration--base) * 2) var(--transition-timing--base) transform,
+    display var(--transition-duration--base) var(--transition-timing--base) allow-discrete,
+    overlay var(--transition-duration--base) var(--transition-timing--base) allow-discrete;
+
+  &[open] {
+    transform: translateY(0);
+  }
+}

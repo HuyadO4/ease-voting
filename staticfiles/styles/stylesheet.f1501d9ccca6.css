@@ -1,0 +1,300 @@
+/* Basic Styles */
+body {
+    background: url("../images/birth.20f7bf6f019f.png");
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: black; /* Default font color for all text */
+}
+
+/* Set h1 to white as an exception */
+h1 {
+    color: blue;
+}
+
+/* Navbar Styling with Shadow */
+.header {
+    background-color: #F2F2F2;
+    padding: 15px 0;
+    color: black; /* Font color for navbar items */
+    box-shadow: 0px 4px 10px rgba(11, 105, 187, 0.4); /* Shadow color matching button */
+    position: relative;
+    z-index: 1;
+}
+
+.header__logo {
+    font-size: 1.8em;
+    color: black;
+    text-decoration: none;
+}
+
+.header__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.header__menuItem a {
+    color: black;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 8px 12px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.header__menuItem a:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* Light hover effect */
+    border-radius: 5px;
+}
+
+/* Button Styling */
+button,
+.btn--sub {
+    background-color: #0B69BB;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover,
+.btn--sub:hover {
+    background-color: #085992;
+}
+
+/* Glassmorphism Effect for Grids or Divs */
+.glassmorphism {
+    background: rgba(156, 211, 216, 0.2);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(156, 211, 216, 0.3);
+    padding: 15px;
+    margin: 10px 0;
+}
+
+/* Alert Styling */
+.alert {
+    background: rgba(156, 211, 216, 0.2);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid rgba(156, 211, 216, 0.3);
+    position: relative;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.alert__message {
+    color: #333;
+}
+
+.alert__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-size: 1.2em;
+}
+
+/* Responsive Toggle Menu */
+.toggle-menu {
+    display: none;
+    cursor: pointer;
+    color: black;
+    font-size: 1em;
+}
+
+.toggle-menu__lines {
+    width: 20px;
+    height: 2px;
+    background-color: black;
+    margin: 5px 0;
+}
+
+/* Responsive Menu */
+@media (max-width: 768px) {
+    .header__menu {
+        display: none;
+        flex-direction: column;
+        background-color: #F2F2F2;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    #responsive-menu:checked + .toggle-menu + .header__menu {
+        display: flex;
+    }
+
+    .toggle-menu {
+        display: block;
+    }
+}
+
+/* Centered Container */
+.centralized-content {
+    background-color: #F2F2F2;
+    width: 85%; /* Increased width */
+    margin: 60px auto; /* Adds more top margin */
+    padding: 30px; /* Increased padding */
+    display: flex;
+    gap: 30px; /* Increased gap between sections */
+    align-items: flex-start; /* Aligns content to start at the top */
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Light shadow for effect */
+    position: relative;
+}
+
+/* Profile Section Styling */
+.profile-section {
+    flex: 1;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(11, 105, 187, 0.4); /* Shadow color matching button */
+}
+
+/* Glassmorphism Effect */
+.glassmorphism {
+    background: rgba(156, 211, 216, 0.2);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(156, 211, 216, 0.3);
+}
+
+/* Elections Section Styling */
+.elections-section {
+    flex: 1;
+}
+
+.elections-section h2 {
+    color: #333;
+}
+
+/* Election Item Styling */
+.election-item {
+    background-color: #0B69BB;
+    color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.election-item a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.election-item a:hover {
+    text-decoration: underline;
+}
+
+/* Center main content vertically */
+main {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+/* HERO SECTION */
+/* HERO SECTION - GLASSMORPHIC */
+.hero {
+    background: rgba(255, 255, 255, 0.15); /* transparent layer */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: 90vh;
+    gap: 40px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* LEFT SIDE TEXT */
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #111;
+    text-transform: capitalize;
+}
+
+/* RIGHT SIDE IMAGE */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+/* ===================== */
+/* RESPONSIVE DESIGN */
+/* ===================== */
+
+@media (max-width: 992px) {
+    .hero {
+        padding: 60px 8%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-image img {
+        max-width: 400px;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+}

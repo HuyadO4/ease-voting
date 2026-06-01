@@ -1,0 +1,144 @@
+:root {
+  /* Brand palette */
+  --color--green-950: #031f12;
+  --color--green-900: #064729;
+  --color--green-800: #006400;
+  --color--green-700: #006e21;
+  --color--green-600: #008000;
+  --color--green-300: #96f996;
+  --color--green-200: #d8f0dd;
+  --color--green-100: #ecf7ee;
+  --color--green-50: #f7fcf8;
+  --color--rose-700: #a01865;
+  --color--white: #ffffff;
+
+  /* Semantic palette */
+  --color--primary-base: var(--color--green-800);
+  --color--primary-dark: var(--color--green-900);
+  --color--primary-light: var(--color--green-300);
+  --color--primary-container: var(--color--green-600);
+  --color--on-primary: var(--color--white);
+  --color--on-primary-container: var(--color--white);
+
+  --color--secondary-base: var(--color--green-700);
+  --color--secondary-container: var(--color--green-300);
+  --color--on-secondary-container: var(--color--green-950);
+
+  --color--tertiary-base: var(--color--rose-700);
+  --color--on-tertiary: var(--color--white);
+
+  --color--surface: #fbfdf9;
+  --color--surface-dim: #eef4ee;
+  --color--surface-bright: rgba(255, 255, 255, 0.8);
+  --color--surface-container-lowest: #ffffff;
+  --color--surface-container-low: #f4f8f2;
+  --color--surface-container-high: #eef5ec;
+  --color--surface-container-highest: #e4efe3;
+  --color--surface-variant: #e2ebe2;
+
+  --color--background-base: var(--color--surface);
+  --color--background-light: var(--color--surface-container-low);
+  --color--background-x-light: var(--color--surface-container-lowest);
+  --color--background-dark: var(--color--primary-dark);
+
+  --color--text: #173222;
+  --color--text-muted: rgba(23, 50, 34, 0.72);
+  --color--text-inverse: var(--color--white);
+
+  --color--link: var(--color--primary-base);
+  --color--link-hover: var(--color--primary-dark);
+
+  --color--outline-variant: rgba(0, 100, 0, 0.15);
+  --color--ui-danger-base: var(--color--tertiary-base);
+  --color--ui-danger-light: rgba(160, 24, 101, 0.14);
+  --color--ui-success-base: var(--color--secondary-base);
+  --color--ui-success-light: rgba(0, 128, 0, 0.14);
+
+  /* Typography */
+  --font-size--50: 0.875rem;
+  --font-size--100: 1rem;
+  --font-size--200: 1.25rem;
+  --font-size--300: 1.5rem;
+  --font-size--400: 2.25rem;
+  --font-size--500: 3.75rem;
+  --font-size--600: 4.75rem;
+
+  --font-size--body: var(--font-size--100);
+  --font-size--small: var(--font-size--50);
+  --font-size--ui: 0.95rem;
+  --font-size--label-md: 0.875rem;
+  --font-size--body-md: var(--font-size--100);
+  --font-size--headline-lg: clamp(2.25rem, 4vw, 3.5rem);
+  --font-size--display-md: clamp(3rem, 7vw, 5.5rem);
+  --font-size--section-title: var(--font-size--200);
+  --font-size--subheader: var(--font-size--300);
+  --font-size--header: var(--font-size--400);
+  --font-size--display: var(--font-size--600);
+
+  --font-weight--normal: 400;
+  --font-weight--medium: 500;
+  --font-weight--bold: 700;
+  --font-weight--extra-bold: 800;
+
+  --font-family--heading: "Manrope", system-ui, sans-serif;
+  --font-family--body: "Inter", system-ui, sans-serif;
+
+  --line-height--base: 1.7;
+  --line-height--tight: 1.08;
+
+  /* Borders and elevation */
+  --border-radius--small: 0.375rem;
+  --border-radius--base: 0.5rem;
+  --border-radius--large: 1.5rem;
+  --border-radius--pill: 999px;
+  --border-radius--circle: 100%;
+
+  --border-width--base: 1px;
+  --border-width--thick: 3px;
+
+  --border--base: var(--border-width--base) solid var(--color--outline-variant);
+  --border--light: var(--border-width--base) solid var(--color--outline-variant);
+  --border--dark: var(--border-width--base) solid rgba(0, 100, 0, 0.24);
+
+  --shadow--ambient: 0 20px 40px rgba(23, 50, 34, 0.06);
+  --shadow--soft: 0 12px 24px rgba(23, 50, 34, 0.045);
+  --glass--backdrop: blur(24px);
+
+  /* Container sizing */
+  --container--base: 54rem;
+  --container--large: 88rem;
+  --container--reading: 42rem;
+
+  /* Spacing */
+  --space--xx-small: 0.25rem;
+  --space--x-small: 0.5rem;
+  --space--small: 0.75rem;
+  --space--base: 1rem;
+  --space--medium: 1.5rem;
+  --space--large: 2rem;
+  --space--x-large: 2.5rem;
+  --space--xx-large: 4rem;
+  --space--xxx-large: 6rem;
+
+  --space--page-margin-inline: clamp(1.25rem, 4vw, 4rem);
+  --space--page-margin-block: clamp(1.25rem, 4vw, 3rem);
+
+  /* Motion */
+  --transition-duration--base: 0.24s;
+  --transition-duration--slow: 0.45s;
+  --transition-timing--base: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-index */
+  --z-index--basement: -999999;
+  --z-index--base: 1;
+  --z-index--layout: 1000;
+  --z-index--modal: 4000;
+  --z-index--ceiling: 999999;
+}
+
+@media screen and (min-width: 1000px) {
+  :root {
+    --space--page-margin-inline: clamp(3rem, 6vw, 6rem);
+    --space--page-margin-block: clamp(2rem, 4vw, 4rem);
+  }
+}
