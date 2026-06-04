@@ -3,7 +3,7 @@ const navToggle = document.getElementById("nav-toggle");
 const navMenu = document.getElementById("nav-menu");
 
 if (nav && navToggle && navMenu) {
-  const desktopQuery = window.matchMedia("(min-width: 721px)");
+  const desktopQuery = window.matchMedia("(min-width: 1101px)");
 
   const syncNavState = (isDesktop) => {
     const isOpen = isDesktop ? true : nav.dataset.menuOpen === "true";

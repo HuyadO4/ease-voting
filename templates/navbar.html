@@ -1,6 +1,9 @@
-<header>
-    <nav aria-label="Primary">
-        <p><a href="{% url 'index' %}">e-voting</a></p>
+<header class="site-header">
+    <nav class="navbar container" aria-label="Primary">
+        <a href="{% url 'index' %}" class="brand">
+            <span class="brand-mark">EV</span>
+            <span>Ease Voting</span>
+        </a>
 
         <button
             class="nav__hamburger"
@@ -14,18 +17,24 @@
             <span class="nav__hamburger-bar"></span>
         </button>
 
-        <ul id="nav-menu" role="list" hidden>
+        <ul id="nav-menu" class="nav-links" role="list" hidden>
             {% if request.user.is_authenticated %}
                 {% if request.user.profile.is_admin %}
-                <li><a href="{% url 'subadmin' %}">Admin Page</a></li>
+                <li><a href="{% url 'subadmin' %}">Admin</a></li>
                 {% endif %}
-                <li><a href="{% url 'election' %}">Verified Voter Elections</a></li>
-                <li><a href="{% url 'make' %}">Create Verified Voter Election</a></li>
-                <li><a href="{% url 'create-paid-election' %}">Create Pay-Per-Vote Election</a></li>
-                <li><a href="{% url 'account' %}">Account</a></li>
-                <li><a href="{% url 'logout' %}" class="button button--secondary">Logout</a></li>
+                <li><a href="{% url 'account' %}">Dashboard</a></li>
+                <li><a href="{% url 'election' %}">My Elections</a></li>
+                <li><a href="{% url 'make' %}">Create Election</a></li>
+                <li><a href="{% url 'index' %}#active-elections">Active Elections</a></li>
+                <li><a href="{% url 'create-paid-election' %}">Create PPV</a></li>
+                <li><a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a></li>
             {% else %}
-                <li><a href="{% url 'login' %}" class="button button--primary">Login or Sign Up</a></li>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'index' %}#how-it-works">How it works</a></li>
+                <li><a href="{% url 'index' %}#election-types">Election types</a></li>
+                <li><a href="{% url 'index' %}#active-elections">Active elections</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}" class="btn btn-primary">Sign up</a></li>
             {% endif %}
         </ul>
     </nav>

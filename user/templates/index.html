@@ -3,42 +3,188 @@
 
 {% block content %}
 <main class="homepage">
-    <section class="homepage__hero">
-        <div class="homepage__hero-copy">
-            <p class="homepage__eyebrow">Secure digital election management</p>
-            <h2>Bringing Your Election Polls to You.</h2>
-            <p class="homepage__lead">Launch elections, verify voter access, manage candidates, and guide first-time voters through a clear ballot experience from one platform.</p>
-            <div class="homepage__actions">
-                <a href="{% url 'make' %}" class="button button--primary">Create Verified Voter Election</a>
-                <a href="{% url 'create-paid-election' %}" class="button button--secondary">Create Pay-Per-Vote Election</a>
-            </div>
-            <ul class="homepage__highlights">
-                <li>Verified Voter Elections: restrict ballot access with uploaded voter records and email codes.</li>
-                <li>Pay-Per-Vote Elections: create contribution-driven voting campaigns with paid ballot actions.</li>
-            </ul>
-        </div>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <p class="hero-eyebrow">Secure digital election management</p>
+                <h1>Run secure digital elections with verified voter access.</h1>
+                <p class="hero-lead">Create elections, manage candidates, verify eligible voters, collect ballots, and track results from one simple platform.</p>
 
-        <div class="homepage__hero-media">
-            <img src="{% static 'images/voting.png' %}" alt="Voting illustration" />
+                <div class="hero-actions">
+                    <a href="{% url 'make' %}" class="btn btn-primary">Create an Election</a>
+                    <a href="#voter-path" class="btn btn-secondary">Vote in an Election</a>
+                </div>
+
+                <div class="hero-trust-row" aria-label="Platform highlights">
+                    <span>Verified voter access</span>
+                    <span>Email-code verification</span>
+                    <span>Result tracking</span>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Ease Voting election dashboard preview">
+                <div class="hero-visual__header">
+                    <span class="status-dot"></span>
+                    <span>Election Control Center</span>
+                </div>
+                <img src="{% static 'images/voting.png' %}" alt="Voter submitting a secure digital ballot" />
+                <div class="hero-metrics" role="list">
+                    <div role="listitem">
+                        <strong>2</strong>
+                        <span>Election types</span>
+                    </div>
+                    <div role="listitem">
+                        <strong>5</strong>
+                        <span>Guided steps</span>
+                    </div>
+                    <div role="listitem">
+                        <strong>24/7</strong>
+                        <span>Public access</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="homepage__elections">
-        <h3>Active Pay-Per-Vote Elections</h3>
-        <p>Explore currently available paid-voting campaigns. Verified voter elections appear inside participant accounts once a voter has been added by an organizer.</p>
-        {% if elections %}
-        <ul class="homepage__elections-track" role="list">
-            {% for election in elections %}
-            <li class="homepage__election-card">
-                <h3>{{ election.name }}</h3>
-                <p>Vote Price: <strong>{{ election.amount_per_vote }}</strong></p>
-                <a href="{% url 'paid-election' election.id %}" class="button button--secondary">Enter Election</a>
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p>No elections available.</p>
-        {% endif %}
+    <section class="section" id="election-types">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose the election type that fits your goal</h2>
+                <p class="section-text">Ease Voting supports both private verified elections and public pay-per-vote campaigns.</p>
+            </div>
+
+            <div class="card-grid">
+                <article class="election-card">
+                    <div class="card-icon" aria-hidden="true">✓</div>
+                    <h3>Verified Voter Elections</h3>
+                    <p>Best for schools, associations, clubs, unions, and organizations that need controlled voter access.</p>
+                    <ul class="feature-list">
+                        <li>Upload eligible voters</li>
+                        <li>Verify voters with email codes</li>
+                        <li>Manage candidates and results</li>
+                    </ul>
+                    <a href="{% url 'make' %}" class="btn btn-secondary">Create Verified Election</a>
+                </article>
+
+                <article class="election-card">
+                    <div class="card-icon" aria-hidden="true">$</div>
+                    <h3>Pay-Per-Vote Elections</h3>
+                    <p>Best for contests, campaigns, and public voting where each vote is connected to a payment.</p>
+                    <ul class="feature-list">
+                        <li>Create public voting campaigns</li>
+                        <li>Accept paid votes</li>
+                        <li>Track active campaigns</li>
+                    </ul>
+                    <a href="{% url 'create-paid-election' %}" class="btn btn-secondary">Create Pay-Per-Vote Election</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-muted" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How Ease Voting works</h2>
+                <p class="section-text">From election setup to final results, the platform guides organizers and voters through a simple process.</p>
+            </div>
+
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number">1</span>
+                    <h3>Create an election</h3>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">2</span>
+                    <h3>Add candidates</h3>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">3</span>
+                    <h3>Upload or invite voters</h3>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">4</span>
+                    <h3>Voters verify access</h3>
+                </article>
+                <article class="step-card">
+                    <span class="step-number">5</span>
+                    <h3>Votes are submitted and results are tracked</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Built for controlled and transparent voting</h2>
+            </div>
+
+            <div class="trust-grid">
+                <article class="trust-card">
+                    <h3>One voter, one access path</h3>
+                    <p>Each verified election can restrict ballot access to approved voter records.</p>
+                </article>
+                <article class="trust-card">
+                    <h3>Email-code verification</h3>
+                    <p>Voters can confirm their eligibility before accessing restricted ballots.</p>
+                </article>
+                <article class="trust-card">
+                    <h3>Organizer dashboard</h3>
+                    <p>Election creators can manage candidates, voters, and results from one account.</p>
+                </article>
+                <article class="trust-card">
+                    <h3>Payment-confirmed voting</h3>
+                    <p>Pay-per-vote elections should only count votes connected to successful payment confirmation.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section voter-path" id="voter-path">
+        <div class="container voter-path__inner">
+            <div>
+                <h2 class="section-title">Here to vote?</h2>
+                <p class="section-text">Log in or create an account to access elections you have been added to. Public pay-per-vote campaigns appear below when available.</p>
+            </div>
+            <div class="voter-path__actions">
+                <a href="{% url 'login' %}" class="btn btn-primary">Log In to Vote</a>
+                <a href="{% url 'register' %}" class="btn btn-secondary">Create Account</a>
+                <a href="#active-elections" class="btn btn-ghost">View Active Elections</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="active-elections">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Active Pay-Per-Vote Elections</h2>
+                <p class="section-text">Public paid voting campaigns appear here when organizers publish them. Verified voter elections remain private inside participant accounts.</p>
+            </div>
+
+            {% if elections %}
+            <div class="active-election-grid">
+                {% for election in elections %}
+                <article class="active-election-card">
+                    <span class="badge">Active</span>
+                    <h3>{{ election.name }}</h3>
+                    <p>Public pay-per-vote campaign hosted on Ease Voting.</p>
+                    <div class="price-row">
+                        <span>Price per vote</span>
+                        <strong>{{ election.amount_per_vote }}</strong>
+                    </div>
+                    <a href="{% url 'paid-election' election.id %}" class="btn btn-primary">Vote Now</a>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon" aria-hidden="true">EV</div>
+                <h3>No active paid elections yet</h3>
+                <p>When organizers publish pay-per-vote campaigns, they will appear here.</p>
+                <a href="{% url 'create-paid-election' %}" class="btn btn-primary">Create Pay-Per-Vote Election</a>
+            </div>
+            {% endif %}
+        </div>
     </section>
 </main>
 {% endblock %}

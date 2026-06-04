@@ -1,29 +1,49 @@
 <!DOCTYPE html>
 {% load static %}
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" /> -->
     <link rel="stylesheet" href="{% static 'roux/src/css/app.css' %}" />
-    <title>e-voting</title>
+    <link rel="stylesheet" href="{% static 'styles/ease-voting.css' %}" />
+    <title>Ease Voting</title>
 </head>
 <body>
     {% include 'navbar.html' %}
 
     {% if messages %}
-    <section aria-label="Messages">
-        <ul>
+    <section class="message-region container" aria-label="Messages" aria-live="polite">
+        <div class="message-stack">
             {% for message in messages %}
-            <li>{{ message }}</li>
+            <div class="alert alert-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>
             {% endfor %}
-        </ul>
+        </div>
     </section>
     {% endif %}
 
     {% block content %}
     {% endblock content %}
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="{% url 'index' %}" class="brand brand-footer">
+                    <span class="brand-mark">EV</span>
+                    <span>Ease Voting</span>
+                </a>
+                <p>Secure digital election management for verified and paid voting campaigns.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="{% url 'index' %}">Home</a>
+                <a href="{% url 'index' %}#how-it-works">How it works</a>
+                <a href="{% url 'index' %}#election-types">Election types</a>
+                <a href="{% url 'index' %}#active-elections">Active elections</a>
+                <a href="{% url 'login' %}">Login</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
-<script src="{% static 'js/main.js' %}"></script>
 </html>

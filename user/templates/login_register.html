@@ -2,47 +2,103 @@
 
 {% block content %}
 {% if page == 'register' %}
-<section>
-    <h3>Register an Account</h3>
-    <p>Create your account to launch elections, manage voter access, or participate in elections you have been added to.</p>
+<main class="auth-page">
+    <section class="auth-card register-card" aria-labelledby="register-title">
+        <h1 id="register-title">Create your account</h1>
+        <p class="auth-subtitle">Launch elections, manage voter access, or participate in elections you have been added to.</p>
 
-    <form method="POST" action="{% url 'register' %}">
-        {% csrf_token %}
-        {% for field in form %}
-        <label>
-            <span>{{ field.label }}</span>
-            {{ field }}
-            {% for error in field.errors %}
-            <small>{{ error }}</small>
+        <form method="POST" action="{% url 'register' %}" class="auth-form">
+            {% csrf_token %}
+
+            <fieldset>
+                <legend>Personal information</legend>
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}
+                    <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}
+                    <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Account details</legend>
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                    <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+                    {{ form.password1 }}
+                    <p class="form-help">Use at least 8 characters. Choose something difficult to guess.</p>
+                    {% for error in form.password1.errors %}
+                    <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}
+                    <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            {% for error in form.non_field_errors %}
+            <p class="field-error">{{ error }}</p>
             {% endfor %}
-        </label>
-        {% endfor %}
-        <button class="button button--primary" type="submit">Create Account</button>
-    </form>
 
-    <p>Already have an account?</p>
-    <a href="{% url 'login' %}">Log In</a>
-</section>
+            <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </section>
+</main>
 {% else %}
-<section>
-    <h3>Account Login</h3>
-    <p>Sign in to manage your elections, verify access, or cast your ballot.</p>
+<main class="auth-page">
+    <section class="auth-card" aria-labelledby="login-title">
+        <h1 id="login-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to manage your elections, verify access, or cast your ballot.</p>
 
-    <form method="POST" action="{% url 'login' %}">
-        {% csrf_token %}
-        <label>
-            <span>Username</span>
-            <input id="formInputUsername" type="text" name="username" placeholder="Enter your username..." />
-        </label>
-        <label>
-            <span>Password</span>
-            <input id="formInputPassword" type="password" name="password" placeholder="Password" />
-        </label>
-        <button class="button button--primary" type="submit">Log In</button>
-    </form>
+        {% if next %}
+            {% if 'make' in next or 'create' in next %}
+            <div class="alert alert-info">Please log in or create an account to continue creating your election.</div>
+            {% else %}
+            <div class="alert alert-info">Please log in to continue.</div>
+            {% endif %}
+        {% endif %}
 
-    <p>Don’t have an account?</p>
-    <a href="{% url 'register' %}">Sign Up</a>
-</section>
+        <form method="POST" action="{% url 'login' %}" class="auth-form">
+            {% csrf_token %}
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}" />
+            {% endif %}
+            <div class="form-group">
+                <label for="formInputUsername">Username</label>
+                <input id="formInputUsername" type="text" name="username" placeholder="Enter your username" autocomplete="username" required />
+            </div>
+            <div class="form-group">
+                <label for="formInputPassword">Password</label>
+                <input id="formInputPassword" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="{% url 'register' %}">Sign up</a></p>
+    </section>
+</main>
 {% endif %}
 {% endblock %}
